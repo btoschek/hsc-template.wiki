@@ -1,5 +1,3 @@
-# Customization
-
 Generally, to not break compatibility with the base template, all discussed topics
 should be integrated into a separate file called `Custom.tex` in your project's root directory.
 As per convention, this file gets executed after the template has been setup and therefore can
@@ -11,9 +9,9 @@ This simplifies customization drastically while also enabling you to upgrade the
 to the latest version without having to worry about losing any changes you made. To get the latest
 template version, just overwrite the content of your `framework` folder with the files upstream.
 
-## Custom macros
+# Custom macros
 
-### Text replacement macros
+## Text replacement macros
 
 If you previously have tried setting up a "basic" text-replacement macro, you might have
 ran into the following issue: either there's a space missing, or - if you include the space
@@ -48,7 +46,7 @@ non-commercially by anyone under the terms of its respective licenses,
 such as the \gpl.
 ```
 
-### Subsubsubsections
+## Subsubsubsections
 
 Adding additional subdivisions for your `\subsubsection`s can be accomplished using the following
 code snippet:
@@ -72,7 +70,7 @@ or `\subsection`.
 > won't show in your Table of Contents, as well as don't have any section numbers in front of them.
 > They only serve as a visual spacer between content discussing different information.
 
-### Disabling document annotations globally
+## Disabling document annotations globally
 
 When writing your document, annotating different parts of your text with additional information
 can help your understanding of the underlying subject as well as provide additional points to

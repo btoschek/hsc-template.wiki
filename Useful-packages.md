@@ -124,7 +124,7 @@ You'll find a basic example of annotating relevant parts of a cylindrical roller
 \end{figure}
 ```
 
-> [!NOTE]
+> [!TIP]
 > When defining the points required for the annotations, supplying the optional parameter `grid` to the
 > `annotationimage` environment will overlay the image with a normalized grid. This may speed up the
 > process of defining the relevant points. (`\begin{annotationimage}[grid]{width=...`)

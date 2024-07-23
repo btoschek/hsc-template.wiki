@@ -216,7 +216,7 @@ backgrounds, various shapes and colors, as well as rotation and transformation o
 \end{figure}
 ```
 
-> [!NOTE]
+> [!TIP]
 > Diagrams that contain nodes spaced in regular intervals can profit from a simpler way of declaring
 > relations between each other. Even spacing between nodes can be achieved using the `\matrix` macro.
 > For more information please consult the official TikZ documentation or visit

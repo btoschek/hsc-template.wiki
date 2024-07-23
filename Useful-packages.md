@@ -90,7 +90,7 @@ assortment of code examples can be found at [texample.net](https://texample.net/
 
 > [!CAUTION]
 > Using `TikZ` can be quite difficult and time-consuming at first. Whilst the original template author's
-> opinion on the topic is that the positives outweigh the negatives, it is definitely NOT for everyone.
+> opinion on the topic is that the positives outweigh the negatives, it is definitely **NOT** for everyone.
 > Getting all the benefits of LaTeX (like macros, parametrization, style cohesion, ...) comes at the price
 > of having to learn a more or less wide range of macros, posing a non-negligible up-front time investment
 > to the writer.

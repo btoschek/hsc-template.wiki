@@ -77,7 +77,7 @@ or `\subsection`.
 > to re-evaluate your document's structure and extract segments into higher-level sections.
 
 > [!NOTE]
-> To be somewhat compatible with given requirements, `\subsubsubsection`s declared this way
+> To be somewhat compatible with imposed requirements, `\subsubsubsection`s declared this way
 > won't show in your Table of Contents, as well as don't have any section numbers in front of them.
 > They only serve as a visual spacer between content discussing different information.
 

@@ -149,3 +149,78 @@ The required citation can be found below and needs to be placed inside your `Lit
 
 Document:
 [[/images/tikz-imagelabels_example_crb.png|Annotation of roller bearing parts (German)]]
+
+### Flow diagrams
+
+Drawing flow diagrams with `TikZ` is comparatively simple once you get to the actual definition of
+individual `node`s and their relation to each other. Below is a semi-advanced example incorporating
+backgrounds, various shapes and colors, as well as rotation and transformation of individual components.
+
+> [!NOTE]
+> For the example below to work, you need to put the following into your document's preamble
+> (e.g. your `Custom.tex`):
+>
+> ```latex
+> \usetikzlibrary{
+>   backgrounds,       % Enable the creation of multi-layer diagrams (used for stacking nodes)
+>   fit,               % Wrap ("Fit") nodes around a group of other nodes
+>   positioning        % Enable the use of `above=of <node>` syntax
+> }
+> ```
+
+```latex
+\begin{figure}[H]
+  \centering
+  \vspace{.4cm}
+  \begin{tikzpicture}
+
+    % Styles
+    % NOTE: If you need these styles in multiple images, consider extracting these lines to `Custom.tex`
+    \tikzstyle{arrow} = [draw, -latex, rounded corners]
+    \tikzstyle{container} = [rectangle, rounded corners, minimum width=3cm, minimum height=1cm, draw]
+    \tikzstyle{node} = [rectangle, rounded corners, minimum height=1cm, text centered, text width=3cm, anchor=center]
+
+    % Nodes of the diagram, "node" in angle brackets refers to the style defined above
+    \node (pos1) [node, fill=orange!25, draw=orange] at (2,0)           {Action 1};   % Explicitly place node at x = 2, y = 0
+    \node (pos2) [node, fill=green!25,  draw=green,  below=1cm of pos1] {Action 2};   % Place second node 1cm below the first one
+    \node (pos3) [node, fill=cyan!25,   draw=cyan,   below=2cm of pos2] {Action 3};
+    \node (pos4) [node, fill=violet!25, draw=violet, right=1cm of pos3] {Action 4};
+    \node (pos5) [node, fill=violet!25, draw=violet, below=1cm of pos3] {Action 5};
+
+    % NOTE: "circle" refers to a style defined by TikZ itself
+    \node (circ) [circle, fill=gray!25, draw=gray,   below=1cm of pos4, yshift=.21cm] {Circle};
+
+    % Container that wraps a selected group of nodes
+    \node (container_text) [text=gray, left = .5cm of pos2, yshift=-.6cm, rotate=90, anchor=center] {Example container};
+    \begin{scope}[on background layer]
+      \node (container_123) [container, fill=gray!5, draw=gray!55, fit=
+        (container_text)
+        (pos1)
+        (pos2)
+        (pos3)] {};
+    \end{scope}
+
+    % Arrows
+    \draw [arrow] (pos1.south) -- (pos2.north);
+    \draw [arrow] (pos2.south) -- (pos3.north);
+    \draw [arrow] (pos3.east)  -- (pos4.west);
+    \draw [arrow] (pos3.south) -- (pos5.north);
+    \draw [arrow] (pos4.north) -- ++(up:5.5) -| (pos1.north);
+    \draw [arrow] (pos5.east)  -- (circ.west);
+    \draw [arrow] (pos4.south) -- (circ.north);
+
+  \end{tikzpicture}
+  \caption{Example action diagram}
+  \label{fig:example_action_diagram}
+  \vspace{.4cm}
+\end{figure}
+```
+
+> [!NOTE]
+> Diagrams that contain nodes spaced in regular intervals can profit from a simpler way of declaring
+> relations between each other. Even spacing between nodes can be achieved using the `\matrix` macro.
+> For more information please consult the official TikZ documentation or visit
+> [texample.net](https://texample.net/tikz/examples/).
+
+Document:
+[[/images/tikz_example_flow_diagram.png|Flow diagram example]]

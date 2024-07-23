@@ -224,3 +224,45 @@ backgrounds, various shapes and colors, as well as rotation and transformation o
 
 Document:
 [[/images/tikz_example_flow_diagram.png|Flow diagram example]]
+
+### circuitikz
+
+Using the `circuitikz` package, you can create high-grade, professional-looking electrical diagrams.
+It is widely used for scientific writing all over the globe and integrates nicely with the TikZ ecosystem.
+
+From the [official documentation](https://ctan.mc1.root.project-creative.net/graphics/pgf/contrib/circuitikz/doc/circuitikzmanual.pdf):
+> The use of CircuiTikZ is, of course, not limited to academic teaching. The package gets widely
+> used by engineers for typesetting electronic circuits for articles and publications all over the world.
+
+From basic passive components like resistors and inductors to the creation of full-blown
+buck-boost converter circuits, `circuitikz` has got you covered!
+
+```latex
+\begin{figure}[H]
+  \vspace{.4cm}
+  \centering
+  \begin{circuitikz}
+    \draw
+      (0, 0) -- ++(right:4)
+      to [short, -*] ++(up:0.5)
+      -- ++(right:1)
+      to [L] ++(up:2)
+      to [short, -*] ++(left:1)
+      -- ++(left:1)
+      to [rmeterwa,t=V]
+      ++(down:2)
+      -- ++(right:1);
+    \draw
+    (0, 0)
+      to [sV] ++(up:3)
+      to [R] ++(right:4)
+      -- ++(down:0.5);
+  \end{circuitikz}
+  \caption{Theoretical basis for eddy current testing}
+  \label{fig:basics_ect}
+  \vspace{.4cm}
+\end{figure}
+```
+
+Document:
+[[/images/circuitikz_example_ect.png|Circuitikz example]]

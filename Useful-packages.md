@@ -225,9 +225,9 @@ backgrounds, various shapes and colors, as well as rotation and transformation o
 Document:
 [[/images/tikz_example_flow_diagram.png|Flow diagram example]]
 
-### circuitikz
+### Circuit diagrams
 
-Using the `circuitikz` package, you can create high-grade, professional-looking electrical diagrams.
+Using the `circuitikz` package (already included), you can create high-grade, professional-looking electrical diagrams.
 It is widely used for scientific writing all over the globe and integrates nicely with the TikZ ecosystem.
 
 From the [official documentation](https://ctan.mc1.root.project-creative.net/graphics/pgf/contrib/circuitikz/doc/circuitikzmanual.pdf):
